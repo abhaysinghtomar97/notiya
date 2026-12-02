@@ -87,19 +87,12 @@ export default function RootLayout({ children }) {
         <meta name='impact-site-verification' content='7e275518-5722-43a9-9f42-755ce4c20b9f'></meta>
         
         {/* Google AdSense */}
-        <script
+        {/* <script
     async
     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3170429334030640"
     crossOrigin="anonymous"
-  />
+  /> */}
 
-        {/* Nap5k Ad/Tag Script */}
-        <Script
-          id="nap5k-tag"
-          strategy="afterInteractive"
-          src="https://nap5k.com/tag.min.js"
-          data-zone="12208553"
-        />
 
         {/* Organization Schema */}
         <script
@@ -129,6 +122,8 @@ export default function RootLayout({ children }) {
           <main className="flex-1">
               
              {children}
+             {/* for adsterra  */}
+             <script data-cfasync="false" src="https://bauval.org/14/01eb1fa484b74fabd738e32435e1b345"></script>
           </main>
 
           <WhatsappFloatingButton />

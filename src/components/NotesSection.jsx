@@ -1,12 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
 import {
   Download,
   FileText,
@@ -16,9 +16,11 @@ import {
   File,
   FileCheck2,
 } from "lucide-react";
-
 import PdfPreview from "./pdfPreview";
-import { useEffect } from "react";
+
+
+const ADSTERRA_SMARTLINK = "https://araplhn.org/4/29441292dfdf97122065e3a8f67ba62b";
+
 // ------------------------------------------------------
 // Resource Icon
 // ------------------------------------------------------
@@ -27,31 +29,40 @@ function getIcon(type) {
   switch (type) {
     case "notes":
       return <FileText size={18} strokeWidth={1.8} />;
-
     case "assignment":
       return <BookOpen size={18} strokeWidth={1.8} />;
-
     case "ppt":
       return <Presentation size={18} strokeWidth={1.8} />;
-
     case "lab":
       return <FlaskConical size={18} strokeWidth={1.8} />;
-
     default:
       return <File size={18} strokeWidth={1.8} />;
   }
 }
 
 // ------------------------------------------------------
-// Download Button
+// Download Button (1-Per-Session Smartlink + Google Drive Download)
 // ------------------------------------------------------
 
 function DownloadButton({ driveId }) {
+  const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${driveId}`;
+
+  const handleDownload = (e) => {
+    const hasSeenAd = sessionStorage.getItem("notiya_smartlink_shown");
+
+    // Trigger Smartlink ONLY once per student session; let the <a> tag handle the Drive download
+    if (!hasSeenAd && ADSTERRA_SMARTLINK.startsWith("http")) {
+      sessionStorage.setItem("notiya_smartlink_shown", "true");
+      window.open(ADSTERRA_SMARTLINK, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <a
-      href={`https://drive.google.com/uc?export=download&id=${driveId}`}
+      href={driveDownloadUrl}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleDownload}
       className="
         inline-flex
         h-10
@@ -86,6 +97,22 @@ function DownloadButton({ driveId }) {
 // ------------------------------------------------------
 
 export default function NotesSection({ units }) {
+  const [userEmail, setUserEmail] = useState("");
+
+  useEffect(() => {
+    try {
+      const userStored = localStorage.getItem("user");
+      if (userStored) {
+        const parsedUser = JSON.parse(userStored);
+        if (parsedUser?.email) {
+          setUserEmail(parsedUser.email);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to parse user from localStorage", e);
+    }
+  }, []);
+
   // ----------------------------------------------------
   // Empty State
   // ----------------------------------------------------
@@ -106,19 +133,6 @@ export default function NotesSection({ units }) {
     );
   }
 
-  useEffect(() => {
-  try {
-    const userStored = localStorage.getItem("user");
-    if (userStored) {
-      const parsedUser = JSON.parse(userStored);
-      if (parsedUser?.email) {
-        setUserEmail(parsedUser.email);
-      }
-    }
-  } catch (e) {
-    console.error("Failed to parse user from localStorage", e);
-  }
-}, []);
   // ----------------------------------------------------
   // Sort Units
   // ----------------------------------------------------
@@ -418,13 +432,6 @@ export default function NotesSection({ units }) {
                       >
                         {/* ==================================================
                             RESOURCE GRID
-
-                            Mobile:
-                            Info
-                            Preview + Download
-
-                            Desktop:
-                            Info       Preview + Download
                         ================================================== */}
 
                         <div
@@ -527,6 +534,7 @@ export default function NotesSection({ units }) {
                               >
                                 <PdfPreview
                                   driveId={resource.driveId}
+                                  userEmail={userEmail}
                                 />
                               </div>
                             </div>
