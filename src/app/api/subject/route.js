@@ -2,6 +2,7 @@ import ConnectDb from "@/dbConfig/dbConfig";
 import Subject from "@/models/Subject";
 import { NextRequest,NextResponse } from "next/server";
 
+export const revalidate = 86400; // 24 ghante cache rahega
 export async function POST(request){
     await ConnectDb();
     const SubjectData = await request.json();

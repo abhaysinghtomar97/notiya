@@ -4,6 +4,7 @@ import Notes from "@/models/Notes";
 import Subject from "@/models/Subject";
 import mongoose from 'mongoose';
 
+export const revalidate = 86400; // 24 ghante cache rahega
 export async function getBranchSubjects(university, course, year, branch = null) {
   await ConnectDb();
   year = qureyyearMap[year];

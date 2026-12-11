@@ -11,6 +11,7 @@ const nextConfig = {
         hostname: "lh3.googleusercontent.com", // Google's image CDN added here
       },
     ],
+    unoptimized: true, // Disable Next.js image optimization
   },
 };
 

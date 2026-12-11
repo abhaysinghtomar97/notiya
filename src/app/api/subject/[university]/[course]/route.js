@@ -5,7 +5,7 @@ import { NextRequest,NextResponse } from "next/server";
 
 
 
-
+export const revalidate = 86400; // 24 ghante cache rahega
 export async function GET(request, {params}){
     await ConnectDb();
    const {university, course} = await params ;
